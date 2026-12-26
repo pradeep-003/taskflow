@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: taskflow-api
+  profiles:
+    default: dev
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  jpa:
+    open-in-view: false
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  jwt:
+    issuer: taskflow-api
+    expiration-seconds: 3600
