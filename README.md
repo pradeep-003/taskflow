@@ -4,6 +4,10 @@
 
 A full-stack personal task manager built with Java 17, Spring Boot, React, TypeScript, PostgreSQL, and JWT authentication. Organize work with private tasks, search and filters, and an overview of real task progress.
 
+**Live application:** [taskflow-rust-eight.vercel.app](https://taskflow-rust-eight.vercel.app)
+
+**API health:** [taskflow-api-0oxq.onrender.com/api/v1/health](https://taskflow-api-0oxq.onrender.com/api/v1/health)
+
 ## Features
 
 - Register and sign in with stateless JWT authentication and BCrypt password hashing.
@@ -99,7 +103,7 @@ npm run build
 
 ## Deployment and limitations
 
-The planned deployment uses Vercel for the Vite frontend, Render's Docker web service for the Java 17 API, and Neon PostgreSQL for persistent data. Vercel's SPA rewrite is in `frontend/vercel.json`; the backend Docker image runs as a non-root user. Supply the real Render API URL to the frontend build and the exact Vercel origin to backend CORS. No live URL has been verified yet.
+The live deployment uses Vercel for the Vite frontend, Render's Docker web service for the Java 17 API, and Neon PostgreSQL for persistent data. Vercel's SPA rewrite is in `frontend/vercel.json`; the backend Docker image runs as a non-root user. The frontend uses the Render API URL at build time, and backend CORS permits the exact Vercel and local development origins.
 
 The single-instance in-memory limiter permits at most five registrations and 20 logins per client address per minute, with global caps of 30 registrations and 200 logins per minute. API write bodies are capped at 16 KiB. Limits reset on restart and are not shared across instances. The limiter intentionally does not trust user-supplied forwarded headers; behind a proxy, users may share a bucket. Distributed attackers and restart cycles can bypass these limits, so public use needs trusted edge controls, monitoring and a demo-account cleanup policy. Demo accounts persist in the database.
 
